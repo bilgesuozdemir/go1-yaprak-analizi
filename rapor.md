@@ -16,3 +16,10 @@ Veri setinden secilen 100 adet Early Blight yaprak goruntusu (`veri_100`) `toplu
 - Yaprak kenarlarindaki veya zemindeki koyu golgeler ve farkli isik kosullari maske sinirlarini etkileyebilmektedir.
 - Sabit HSV esik degerleri, farkli hastalıklı bolge tonlarinda tum orneklerde tek basina tam isabet saglayamayabilir.
 - Otsu yontemi renk bilgisi kullanmadigi icin benzer parlakliktaki bolgeleri ayirmakta sinirli kalmaktadir.
+## HSV ve Otsu Yöntemlerinin Karşılaştırılması
+
+100 yaprak görüntüsünden elde edilen `sonuclar.csv` verileri `grafik_ciz.py` ile görselleştirilerek `grafikler/` klasörü altına kaydedilmiştir.
+
+**Saçılım analizi (`grafikler/scatter_xy.png`):** Noktaların büyük kısmı `x = y` referans çizgisinin üstünde toplanmıştır; bu da Otsu eşiklemesinin bu veri setinde HSV maskelemesine kıyasla genellikle daha yüksek yüzde ürettiğini gösterir.
+**Dağılım ve sapma (`grafikler/dagilim.png`):** İki yöntemin medyanı ve yayılımı birbirinden belirgin şekilde ayrışmaktadır; bazı yapraklarda iki yöntem birbirine yakın çalışırken bazı örneklerde ciddi sapmalar görülmektedir.
+**Uç örnekler (`grafikler/en_iyi_en_kotu.png`):** En yüksek ve en düşük skorlu yaprakların listelenmesi, hangi görüntülerin `ornek_ciktilar/` klasöründe parlama, gölge veya arka plan etkisi nedeniyle ayrı ayrı incelenmesi gerektiğini ortaya koymaktadır.
